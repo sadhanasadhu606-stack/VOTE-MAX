@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VOTEMAX</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        h3 {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Voting App</h2>
+
+    <p>You can vote only <b>4 times</b></p>
+    <p>Remaining votes: <b id="remaining">4</b></p>
+
+    <div>
+        <button class="btn" onclick="vote(0)">Candidate 1</button>
+        <button class="btn" onclick="vote(1)">Candidate 2</button>
+        <button class="btn" onclick="vote(2)">Candidate 3</button>
+        <button class="btn" onclick="vote(3)">Candidate 4</button>
+        <button class="btn" onclick="vote(4)">Candidate 5</button>
+        <button class="btn" onclick="vote(5)">Candidate 6</button>
+        <button class="btn" onclick="vote(6)">Candidate 7</button>
+        <button class="btn" onclick="vote(7)">Candidate 8</button>
+        <button class="btn" onclick="vote(8)">Candidate 9</button>
+        <button class="btn" onclick="vote(9)">Candidate 10</button>
+        <button class="btn" onclick="vote(10)">Candidate 11</button>
+        <button class="btn" onclick="vote(11)">Candidate 12</button>
+    </div>
+
+    <h3>Results</h3>
+    <p id="results"></p>
+</div>
+
+<script>
+    let votes = new Array(12).fill(0);
+    let totalVotes = 0;
+    const maxVotes = 4;
+
+    function vote(index) {
+        if (totalVotes >= maxVotes) {
+            alert("You have already used all your votes!");
+            return;
+        }
+
+        votes[index]++;
+        totalVotes++;
+
+        document.getElementById("remaining").innerText = maxVotes - totalVotes;
+        showResults();
+    }
+
+    function showResults() {
+        let output = "";
+
+        for (let i = 0; i < votes.length; i++) {
+            output += `Candidate ${i + 1} Votes: ${votes[i]}<br>`;
+        }
+
+        document.getElementById("results").innerHTML = output;
+    }
+</script>
+
+</body>
+</html>
+
